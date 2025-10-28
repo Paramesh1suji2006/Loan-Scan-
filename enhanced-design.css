@@ -1,0 +1,426 @@
+/* Enhanced Design Elements for All Pages - AI Student Theme */
+
+/* AI Student Background */
+body {
+    background: 
+        linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0e4b99 75%, #2e86de 100%) !important;
+    background-size: 400% 400% !important;
+    animation: aiGradient 15s ease infinite !important;
+    min-height: 100vh !important;
+    position: relative !important;
+    overflow-x: hidden !important;
+    font-family: 'Courier New', monospace !important;
+    color: #ffffff !important;
+}
+
+/* Neural Network Overlay */
+body::before {
+    content: '' !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(74, 144, 226, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(45, 152, 218, 0.2) 0%, transparent 50%),
+        linear-gradient(45deg, transparent 40%, rgba(116, 185, 255, 0.1) 50%, transparent 60%) !important;
+    z-index: -2 !important;
+    animation: neuralPulse 12s ease-in-out infinite !important;
+    pointer-events: none !important;
+}
+
+@keyframes neuralPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+@keyframes aiGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* AI Grid Pattern */
+body::after {
+    content: '' !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background-image: 
+        repeating-linear-gradient(90deg, transparent, transparent 98px, rgba(116, 185, 255, 0.03) 100px),
+        repeating-linear-gradient(0deg, transparent, transparent 98px, rgba(116, 185, 255, 0.03) 100px) !important;
+    z-index: -1 !important;
+    animation: codeGrid 20s linear infinite !important;
+    pointer-events: none !important;
+}
+
+@keyframes codeGrid {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(100px, 100px); }
+}
+
+/* Navbar Override */
+.navbar {
+    background: rgba(0, 0, 0, 0.9) !important;
+    backdrop-filter: blur(10px) !important;
+    border-bottom: 2px solid rgba(0, 255, 255, 0.3) !important;
+}
+
+/* Content Containers */
+.main-content, .auth-form, .eligibility-form, .contact-form, .results-card, .about-section {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.9)) !important;
+    backdrop-filter: blur(15px) !important;
+    border: 1px solid rgba(0, 255, 255, 0.3) !important;
+    box-shadow: 0 8px 25px rgba(0, 255, 255, 0.2) !important;
+    color: #1a1a1a !important;
+}
+
+/* AI Theme Text Colors */
+h1, h2, h3, h4, h5, h6 {
+    color: #1a1a1a !important;
+    text-shadow: none !important;
+    font-weight: 700 !important;
+}
+
+p, span, div {
+    color: #1a1a1a !important;
+    text-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+label {
+    color: #1a1a1a !important;
+    text-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+/* Results Page Text Visibility */
+.results-card h2, .results-card h3, .results-card h4 {
+    color: #ffffff !important;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+.results-card p, .results-card span, .results-card div {
+    color: #ffffff !important;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7) !important;
+}
+
+.results-card .status-section p, 
+.results-card .fraud-section p, 
+.results-card .alternatives-section p {
+    color: #000000 !important;
+    text-shadow: none !important;
+    font-weight: 600 !important;
+}
+
+.results-card .eligibility-details p,
+.results-card .reasons p,
+.results-card .fraud-flags p {
+    color: #000000 !important;
+    text-shadow: none !important;
+}
+
+.results-card .reasons ul li,
+.results-card .fraud-flags ul li {
+    color: #000000 !important;
+    font-weight: 500 !important;
+}
+
+.alternative-card h4 {
+    color: #007bff !important;
+    font-weight: bold !important;
+}
+
+.alternative-card p {
+    color: #333333 !important;
+    font-weight: 500 !important;
+}
+
+/* AI Theme Input Styling */
+input, select, textarea {
+    background: rgba(15, 15, 35, 0.8) !important;
+    border: 1px solid rgba(116, 185, 255, 0.3) !important;
+    color: #ffffff !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #74b9ff !important;
+    box-shadow: 0 0 10px rgba(116, 185, 255, 0.5) !important;
+}
+
+/* AI Elements System */
+.particles, .ai-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.neural-node {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #74b9ff;
+    border-radius: 50%;
+    animation: neuralFloat 10s linear infinite;
+    box-shadow: 0 0 15px rgba(116, 185, 255, 0.8);
+}
+
+.code-symbol {
+    position: absolute;
+    color: rgba(116, 185, 255, 0.6);
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    animation: codeFloat 12s linear infinite;
+}
+
+@keyframes neuralFloat {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(50px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes codeFloat {
+    0% {
+        transform: translateY(100vh) translateX(-20px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-10vh) translateX(20px);
+        opacity: 0;
+    }
+}
+
+.money-emoji {
+    position: absolute;
+    font-size: 24px;
+    animation: moneyFall 8s linear infinite;
+}
+
+.document-emoji {
+    position: absolute;
+    font-size: 20px;
+    animation: documentFall 10s linear infinite;
+}
+
+@keyframes moneyFall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes documentFall {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.9;
+    }
+    90% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(100vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+.cyber-emoji {
+    position: absolute;
+    font-size: 22px;
+    animation: cyberFloat 9s linear infinite;
+}
+
+@keyframes cyberFloat {
+    0% {
+        transform: translateY(-50px) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    90% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(100vh) rotate(-180deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Enhanced Content Animations */
+.main-content, .auth-form, .container {
+    animation: contentSlide 1s ease-out;
+}
+
+@keyframes contentSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Enhanced Button Effects */
+.btn, button {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn::before, button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before, button:hover::before {
+    left: 100%;
+}
+
+.btn:hover, button:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 255, 255, 0.4);
+}
+
+/* Enhanced Card Effects */
+.feature-card, .card, .scheme-card {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: cardSlide 1s ease-out both;
+    background: rgba(255, 255, 255, 0.95) !important;
+}
+
+.feature-card h3 {
+    color: #1a1a1a !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+}
+
+.feature-card p {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+    text-shadow: none !important;
+}
+
+.feature-card:nth-child(1), .card:nth-child(1) { animation-delay: 0.1s; }
+.feature-card:nth-child(2), .card:nth-child(2) { animation-delay: 0.2s; }
+.feature-card:nth-child(3), .card:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes cardSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.feature-card::before, .card::before, .scheme-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+    transition: left 0.6s;
+}
+
+.feature-card:hover::before, .card:hover::before, .scheme-card:hover::before {
+    left: 100%;
+}
+
+.feature-card:hover, .card:hover, .scheme-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(0, 255, 255, 0.6);
+    box-shadow: 0 15px 30px rgba(0, 255, 255, 0.3);
+}
+
+/* Enhanced Text Effects */
+h1, h2, h3 {
+    animation: titleSlide 1s ease-out;
+}
+
+@keyframes titleSlide {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* AI Logo Glow Effect */
+.logo {
+    text-shadow: 
+        0 0 20px rgba(116, 185, 255, 0.8),
+        0 0 40px rgba(116, 185, 255, 0.6),
+        0 0 60px rgba(116, 185, 255, 0.4);
+    animation: aiLogoGlow 3s ease-in-out infinite alternate;
+    font-family: 'Courier New', monospace !important;
+}
+
+@keyframes aiLogoGlow {
+    0% {
+        text-shadow: 
+            0 0 20px rgba(116, 185, 255, 0.8),
+            0 0 40px rgba(116, 185, 255, 0.6),
+            0 0 60px rgba(116, 185, 255, 0.4);
+    }
+    100% {
+        text-shadow: 
+            0 0 30px rgba(116, 185, 255, 1),
+            0 0 60px rgba(116, 185, 255, 0.8),
+            0 0 90px rgba(116, 185, 255, 0.6);
+    }
+}

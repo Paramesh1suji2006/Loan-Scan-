@@ -1,0 +1,203 @@
+/* Comprehensive System Fixes for LoanScam */
+
+/* Global Text Visibility Fixes */
+* {
+    color: #1a1a1a !important;
+    text-shadow: none !important;
+}
+
+/* Navigation Fixes */
+.navbar, .nav-container, .nav-menu, .nav-menu a {
+    color: #ffffff !important;
+}
+
+.logo, .logo a {
+    color: #ffffff !important;
+}
+
+/* Main Content Background Fixes */
+.main-content, .auth-form, .eligibility-form, .contact-form, .results-card, .about-section, .form-container, .auth-container, .contact-container, .about-container, .results-container {
+    background: rgba(255, 255, 255, 0.98) !important;
+    color: #1a1a1a !important;
+    border: 2px solid rgba(116, 185, 255, 0.5) !important;
+}
+
+/* Hero Section Fixes */
+.hero h1 {
+    color: #1a1a1a !important;
+    font-weight: 800 !important;
+    font-size: 2.8rem !important;
+}
+
+.hero p {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+    font-size: 1.3rem !important;
+}
+
+/* Feature Cards Fixes */
+.feature-card, .card, .scheme-card {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: 2px solid rgba(116, 185, 255, 0.3) !important;
+}
+
+.feature-card h3, .card h3, .scheme-card h3 {
+    color: #1a1a1a !important;
+    font-weight: 700 !important;
+}
+
+.feature-card p, .card p, .scheme-card p {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+}
+
+/* Form Elements Fixes */
+input, select, textarea {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: #1a1a1a !important;
+    border: 2px solid rgba(116, 185, 255, 0.5) !important;
+    font-weight: 600 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #74b9ff !important;
+    box-shadow: 0 0 10px rgba(116, 185, 255, 0.7) !important;
+}
+
+label {
+    color: #1a1a1a !important;
+    font-weight: 700 !important;
+}
+
+/* Button Fixes */
+.btn {
+    font-weight: 700 !important;
+    border: 2px solid transparent !important;
+}
+
+.btn.primary {
+    background: #74b9ff !important;
+    color: #ffffff !important;
+    border-color: #74b9ff !important;
+}
+
+.btn.secondary {
+    background: transparent !important;
+    color: #74b9ff !important;
+    border-color: #74b9ff !important;
+}
+
+/* Table Fixes */
+.applications-table, .applications-table th, .applications-table td {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+}
+
+.applications-table th {
+    background: #f8f9fa !important;
+    font-weight: 700 !important;
+}
+
+/* Results Page Fixes */
+.status-section, .fraud-section, .alternatives-section {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border: 2px solid rgba(116, 185, 255, 0.3) !important;
+}
+
+.status-section p, .fraud-section p, .alternatives-section p {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+}
+
+/* Admin Dashboard Fixes */
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: 2px solid rgba(116, 185, 255, 0.3) !important;
+}
+
+.stat-number {
+    color: #1a1a1a !important;
+    font-weight: 800 !important;
+}
+
+.stat-label {
+    color: #1a1a1a !important;
+    font-weight: 700 !important;
+}
+
+/* Chart Container Fixes */
+.chart-container {
+    background: rgba(248, 249, 250, 0.98) !important;
+    border: 1px solid rgba(116, 185, 255, 0.3) !important;
+}
+
+.chart-container p, .chart-container div, .chart-container span {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+}
+
+/* Login Page Fixes */
+.auth-form {
+    background: rgba(255, 255, 255, 0.98) !important;
+    border: 2px solid rgba(116, 185, 255, 0.5) !important;
+}
+
+.password-requirements {
+    background: rgba(248, 249, 250, 0.98) !important;
+    color: #1a1a1a !important;
+}
+
+.requirement {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+}
+
+/* Error Messages */
+.error-message {
+    color: #dc3545 !important;
+    font-weight: 600 !important;
+}
+
+/* Status Badges */
+.status-badge {
+    font-weight: 700 !important;
+}
+
+/* Responsive Alignment Fixes */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem !important;
+    }
+    
+    .hero p {
+        font-size: 1.1rem !important;
+    }
+    
+    .main-content, .auth-form, .eligibility-form {
+        margin: 1rem !important;
+        padding: 1.5rem !important;
+    }
+}
+
+/* Ensure all headings are visible */
+h1, h2, h3, h4, h5, h6 {
+    color: #1a1a1a !important;
+    font-weight: 700 !important;
+}
+
+/* Ensure all paragraphs are visible */
+p, span, div {
+    color: #1a1a1a !important;
+    font-weight: 600 !important;
+}
+
+/* Special fixes for white text that should remain white */
+.navbar *, .logo *, .nav-menu * {
+    color: #ffffff !important;
+}
+
+/* Page title fixes */
+.dashboard-container h1 {
+    color: #ffffff !important;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8) !important;
+}

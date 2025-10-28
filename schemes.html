@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Schemes - SmartLend AI</title>
+    <link rel="stylesheet" href="fintech-styles.css">
+    <style>
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .scheme-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+        
+        .scheme-card h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .scheme-details {
+            margin: 1rem 0;
+        }
+        
+        .scheme-details p {
+            margin: 0.5rem 0;
+            color: #666;
+        }
+        
+        .eligibility-list {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        
+        .eligibility-list ul {
+            margin: 0;
+            padding-left: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo"><a href="index.html">🤖 SmartLend AI</a></h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="eligibility.html">Check Eligibility</a></li>
+                <li><a href="schemes.html" class="active">Schemes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="form-container">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h1 style="color: var(--primary-blue); margin-bottom: 0.5rem;">💼 AI-Analyzed Loan Schemes</h1>
+            <p style="color: var(--text-light);">Discover intelligent loan programs analyzed by our AI for optimal matching</p>
+        </div>
+        
+        <div class="schemes-grid">
+            <div class="scheme-card">
+                <h3>Kalvi Thittam Education Loan</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> School Education Department</p>
+                    <p><strong>Maximum Amount:</strong> ₹10,00,000</p>
+                    <p><strong>Interest Rate:</strong> 4.0% per annum</p>
+                    <p><strong>Tenure:</strong> Up to 15 years</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Age: 18-35 years</li>
+                        <li>Annual Income: Below ₹8,00,000</li>
+                        <li>Valid admission to recognized institution</li>
+                        <li>Tamil Nadu resident</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Mudhalvar Kalaignar Business Loan</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Industries Department</p>
+                    <p><strong>Maximum Amount:</strong> ₹50,00,000</p>
+                    <p><strong>Interest Rate:</strong> 6.5% per annum</p>
+                    <p><strong>Tenure:</strong> Up to 10 years</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Age: 21-65 years</li>
+                        <li>Minimum Income: ₹2,00,000</li>
+                        <li>Valid business plan</li>
+                        <li>GST registration (if applicable)</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Periyar Ninaivu Housing Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Housing & Urban Development</p>
+                    <p><strong>Maximum Amount:</strong> ₹25,00,000</p>
+                    <p><strong>Interest Rate:</strong> 7.0% per annum</p>
+                    <p><strong>Tenure:</strong> Up to 20 years</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Age: 21-60 years</li>
+                        <li>Minimum Income: ₹3,00,000</li>
+                        <li>First-time home buyer</li>
+                        <li>Valid property documents</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Uzhavar Sandhai Agriculture Loan</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Agriculture Department</p>
+                    <p><strong>Maximum Amount:</strong> ₹15,00,000</p>
+                    <p><strong>Interest Rate:</strong> 3.0% per annum</p>
+                    <p><strong>Tenure:</strong> Up to 7 years</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Age: 18-70 years</li>
+                        <li>Registered farmer</li>
+                        <li>Land ownership documents</li>
+                        <li>Annual Income: Below ₹5,00,000</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Mahalir Thittam Women SHG</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Rural Development</p>
+                    <p><strong>Maximum Amount:</strong> ₹5,00,000</p>
+                    <p><strong>Interest Rate:</strong> 3.0% per annum</p>
+                    <p><strong>Tenure:</strong> Up to 7 years</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Women only (18-60 years)</li>
+                        <li>SHG membership required</li>
+                        <li>Annual Income: Below ₹3,00,000</li>
+                        <li>Rural/semi-urban resident</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Free Laptop Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Higher Education</p>
+                    <p><strong>Benefit:</strong> Free laptop worth ₹50,000</p>
+                    <p><strong>Type:</strong> Educational Aid</p>
+                    <p><strong>Renewal:</strong> One-time benefit</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Students (16-25 years)</li>
+                        <li>Family Income: Below ₹2,00,000</li>
+                        <li>Enrolled in government college</li>
+                        <li>Minimum 75% attendance</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Dr. Muthulakshmi Marriage Assistance</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Social Welfare</p>
+                    <p><strong>Amount:</strong> ₹50,000</p>
+                    <p><strong>Type:</strong> One-time assistance</p>
+                    <p><strong>Additional:</strong> 8 grams gold coin</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Bride age: 18+ years</li>
+                        <li>Family Income: Below ₹72,000</li>
+                        <li>First marriage only</li>
+                        <li>Educational qualification required</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Old Age Pension Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Social Welfare</p>
+                    <p><strong>Monthly Amount:</strong> ₹1,000</p>
+                    <p><strong>Type:</strong> Monthly pension</p>
+                    <p><strong>Duration:</strong> Lifelong</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Age: 60+ years</li>
+                        <li>Annual Income: Below ₹2,00,000</li>
+                        <li>No other pension benefits</li>
+                        <li>Tamil Nadu resident for 5+ years</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Widow Pension Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Social Welfare</p>
+                    <p><strong>Monthly Amount:</strong> ₹1,000</p>
+                    <p><strong>Type:</strong> Monthly pension</p>
+                    <p><strong>Duration:</strong> Lifelong</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Widowed women (18-60 years)</li>
+                        <li>Annual Income: Below ₹2,00,000</li>
+                        <li>No remarriage</li>
+                        <li>Death certificate of spouse</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Amma Unavagam Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Food & Civil Supplies</p>
+                    <p><strong>Benefit:</strong> Subsidized meals at ₹5</p>
+                    <p><strong>Type:</strong> Food security</p>
+                    <p><strong>Locations:</strong> 400+ centers</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>All citizens</li>
+                        <li>No income restrictions</li>
+                        <li>Valid ID proof required</li>
+                        <li>Available in urban areas</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Kalaignar Kaappeettu Thittam</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Health & Family Welfare</p>
+                    <p><strong>Coverage:</strong> Up to ₹5,00,000</p>
+                    <p><strong>Type:</strong> Health insurance</p>
+                    <p><strong>Hospitals:</strong> 1000+ empaneled</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>All families in Tamil Nadu</li>
+                        <li>No income limit</li>
+                        <li>Aadhaar card mandatory</li>
+                        <li>Covers pre-existing conditions</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Puratchi Thalaivi Amma Magalir Urimai Thogai</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Social Welfare</p>
+                    <p><strong>Monthly Amount:</strong> ₹1,000</p>
+                    <p><strong>Type:</strong> Women empowerment</p>
+                    <p><strong>Beneficiaries:</strong> 1.06 crore women</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Women heads of family</li>
+                        <li>Age: 18-59 years</li>
+                        <li>Annual Income: Below ₹2,50,000</li>
+                        <li>No government job in family</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Chief Minister Solar Powered Green House Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Horticulture</p>
+                    <p><strong>Subsidy:</strong> 50% of project cost</p>
+                    <p><strong>Maximum:</strong> ₹56,000 per unit</p>
+                    <p><strong>Area:</strong> 4000 sq.ft coverage</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Farmers with land ownership</li>
+                        <li>Minimum 0.25 acres</li>
+                        <li>Water source availability</li>
+                        <li>Technical training completion</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Kalaignar Kanavu Illam Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Rural Development</p>
+                    <p><strong>Grant:</strong> ₹3,00,000</p>
+                    <p><strong>Type:</strong> Housing assistance</p>
+                    <p><strong>Target:</strong> Landless rural poor</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Landless families</li>
+                        <li>Annual Income: Below ₹1,20,000</li>
+                        <li>No pucca house ownership</li>
+                        <li>Rural area resident</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Tamil Nadu Startup and Innovation Policy</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Industries</p>
+                    <p><strong>Funding:</strong> Up to ₹35,00,000</p>
+                    <p><strong>Type:</strong> Startup support</p>
+                    <p><strong>Incubation:</strong> 100+ centers</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Age: 18-45 years</li>
+                        <li>Innovative business idea</li>
+                        <li>Technology-based startup</li>
+                        <li>Graduation/diploma required</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Chief Minister's Comprehensive Health Insurance</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Health & Family Welfare</p>
+                    <p><strong>Coverage:</strong> Up to ₹5,00,000</p>
+                    <p><strong>Type:</strong> Health insurance</p>
+                    <p><strong>Premium:</strong> Government funded</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>All Tamil Nadu residents</li>
+                        <li>No income restrictions</li>
+                        <li>Valid Aadhaar card</li>
+                        <li>Family coverage included</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Kalaignar Urban Development Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Municipal Administration</p>
+                    <p><strong>Grant:</strong> ₹4,00,000</p>
+                    <p><strong>Type:</strong> Urban housing</p>
+                    <p><strong>Target:</strong> Urban poor families</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Urban area residents</li>
+                        <li>Annual Income: Below ₹1,50,000</li>
+                        <li>No house ownership</li>
+                        <li>Valid residence proof</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Amma Two Wheeler Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Social Welfare</p>
+                    <p><strong>Subsidy:</strong> ₹25,000</p>
+                    <p><strong>Type:</strong> Vehicle assistance</p>
+                    <p><strong>Target:</strong> Working women</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Women (18-40 years)</li>
+                        <li>Employment proof required</li>
+                        <li>Annual Income: ₹2,50,000-₹5,00,000</li>
+                        <li>Valid driving license</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Tamil Nadu Skill Development Mission</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Employment & Training</p>
+                    <p><strong>Stipend:</strong> ₹1,500/month</p>
+                    <p><strong>Type:</strong> Skill training</p>
+                    <p><strong>Duration:</strong> 3-12 months</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Age: 18-35 years</li>
+                        <li>Minimum 8th standard</li>
+                        <li>Unemployed youth</li>
+                        <li>Tamil Nadu resident</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Annal Ambedkar Business Champions Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Adi Dravidar Welfare</p>
+                    <p><strong>Loan Amount:</strong> ₹10,00,000</p>
+                    <p><strong>Interest Rate:</strong> 6% per annum</p>
+                    <p><strong>Subsidy:</strong> 25% of project cost</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>SC/ST community members</li>
+                        <li>Age: 21-50 years</li>
+                        <li>Business plan required</li>
+                        <li>Minimum qualification: 10th</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+        </div>
+        
+        <div class="schemes-grid">
+            <div class="scheme-card">
+                <h3>Fishermen Welfare Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Fisheries</p>
+                    <p><strong>Loan Amount:</strong> ₹2,00,000</p>
+                    <p><strong>Interest Rate:</strong> 4% per annum</p>
+                    <p><strong>Purpose:</strong> Boat & equipment purchase</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Registered fishermen</li>
+                        <li>Age: 18-60 years</li>
+                        <li>Coastal area resident</li>
+                        <li>Valid fishing license</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Handloom Weavers Comprehensive Welfare Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Handlooms & Textiles</p>
+                    <p><strong>Loan Amount:</strong> ₹1,00,000</p>
+                    <p><strong>Interest Rate:</strong> 3% per annum</p>
+                    <p><strong>Insurance:</strong> ₹2,00,000 coverage</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Registered handloom weavers</li>
+                        <li>Age: 18-60 years</li>
+                        <li>Annual Income: Below ₹3,00,000</li>
+                        <li>Active weaving for 2+ years</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Transgender Welfare Board Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Social Welfare</p>
+                    <p><strong>Monthly Pension:</strong> ₹1,500</p>
+                    <p><strong>Housing Grant:</strong> ₹2,00,000</p>
+                    <p><strong>Education Support:</strong> ₹25,000/year</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Transgender individuals</li>
+                        <li>Age: 18+ years</li>
+                        <li>Tamil Nadu resident for 3+ years</li>
+                        <li>Identity certificate required</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Differently Abled Persons Welfare Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Welfare of Differently Abled</p>
+                    <p><strong>Monthly Pension:</strong> ₹1,500</p>
+                    <p><strong>Equipment Aid:</strong> Up to ₹20,000</p>
+                    <p><strong>Education Grant:</strong> ₹1,200/month</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>40%+ disability certificate</li>
+                        <li>Age: 18+ years</li>
+                        <li>Annual Income: Below ₹2,40,000</li>
+                        <li>No government employment</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Kalaignar Magalir Urimai Thogai Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Social Welfare</p>
+                    <p><strong>Monthly Amount:</strong> ₹1,000</p>
+                    <p><strong>Type:</strong> Direct cash transfer</p>
+                    <p><strong>Beneficiaries:</strong> 1.06 crore women</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Women heads of family</li>
+                        <li>Age: 18-59 years</li>
+                        <li>Annual Income: Below ₹2,50,000</li>
+                        <li>No government job in family</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Tamil Nadu Electric Vehicle Policy</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Industries</p>
+                    <p><strong>Subsidy:</strong> Up to ₹1,00,000</p>
+                    <p><strong>Type:</strong> Vehicle purchase incentive</p>
+                    <p><strong>Additional:</strong> Road tax exemption</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Tamil Nadu residents</li>
+                        <li>First EV purchase</li>
+                        <li>Valid driving license</li>
+                        <li>Income proof required</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Chief Minister's Breakfast Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> School Education</p>
+                    <p><strong>Benefit:</strong> Free nutritious breakfast</p>
+                    <p><strong>Type:</strong> Educational support</p>
+                    <p><strong>Coverage:</strong> Government schools</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Students (Classes 1-5)</li>
+                        <li>Government school enrollment</li>
+                        <li>Regular attendance required</li>
+                        <li>No income restrictions</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Kalaignar Nagar Guarantee Scheme</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Rural Development</p>
+                    <p><strong>Guarantee:</strong> 100 days employment</p>
+                    <p><strong>Daily Wage:</strong> ₹331</p>
+                    <p><strong>Type:</strong> Employment guarantee</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Rural households</li>
+                        <li>Age: 18+ years</li>
+                        <li>Job card holder</li>
+                        <li>Willing to do manual work</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+
+            <div class="scheme-card">
+                <h3>Tamil Nadu Solar Energy Policy</h3>
+                <div class="scheme-details">
+                    <p><strong>Department:</strong> Energy</p>
+                    <p><strong>Subsidy:</strong> 40% of system cost</p>
+                    <p><strong>Capacity:</strong> Up to 10 KW</p>
+                    <p><strong>Loan:</strong> 80% financing available</p>
+                </div>
+                <div class="eligibility-list">
+                    <h4>Eligibility:</h4>
+                    <ul>
+                        <li>Residential consumers</li>
+                        <li>Own house/building</li>
+                        <li>Adequate roof space</li>
+                        <li>Electricity connection</li>
+                    </ul>
+                </div>
+                <a href="eligibility.html" class="btn primary">Apply Now</a>
+            </div>
+        </div>
+    </main>
+    <script src="particles.js"></script>
+</body>
+</html>

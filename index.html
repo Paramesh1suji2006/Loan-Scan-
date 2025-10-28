@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLend AI - Intelligent Loan & Fraud Detection</title>
+    <link rel="stylesheet" href="fintech-styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🤖 SmartLend AI</h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="schemes.html">Schemes</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="admin-dashboard.html">Admin</a></li>
+                <li><a href="login.html" class="login-btn" id="auth-btn">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section class="hero">
+            <h1>Smart Lending. AI-Powered. Fraud-Free Finance</h1>
+            <p>Advanced AI technology for intelligent loan analysis, eligibility verification, and fraud detection</p>
+            <div class="hero-buttons">
+                <a href="eligibility.html" class="btn primary">Check Eligibility</a>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-card">
+                <h3>🛡️ Scam Detection</h3>
+                <p>Advanced fraud detection system to protect you from loan scams and fraudulent schemes</p>
+                <a href="fraud-detection.html" class="btn secondary">Scan for Scams</a>
+            </div>
+            <div class="feature-card">
+                <h3>💼 Browse Schemes</h3>
+                <p>Explore comprehensive financial schemes and assistance programs available for your needs</p>
+                <a href="schemes.html" class="btn secondary">View All Schemes</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- AI Chatbot -->
+    <div class="chatbot-container" id="chatbot">
+        <div class="chatbot-header" id="chatbot-header">
+            <div class="chatbot-title">
+                <span class="chatbot-icon">🤖</span>
+                <span>SmartLend AI Assistant</span>
+            </div>
+            <button class="chatbot-toggle" id="chatbot-close">×</button>
+        </div>
+        <div class="chatbot-messages" id="chatbot-messages">
+            <div class="message bot-message">
+                <span class="message-icon">🤖 </span>
+                <div class="message-content">
+                    <p>Hello! I'm your SmartLend AI Assistant. How can I help you today?</p>
+                    <div class="quick-actions">
+                        <button class="quick-btn" data-action="eligibility">Check Eligibility</button>
+                        <button class="quick-btn" data-action="schemes">Browse Schemes</button>
+                        <button class="quick-btn" data-action="fraud">Fraud Detection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input" placeholder="Ask me about loans, eligibility, or fraud detection...">
+            <button id="chatbot-send">➤</button>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button class="chatbot-fab" id="chatbot-fab">
+        🤖
+    </button>
+
+    <script src="particles.js"></script>
+    <script src="cloud-storage.js"></script>
+    <script src="auth-check.js"></script>
+    <script src="chatgpt-ai.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize cloud storage
+            window.cloudStorage = new CloudStorage();
+            
+            const isLoggedIn = localStorage.getItem('userLoggedIn') === 'true';
+            if (!isLoggedIn) {
+                window.location.href = 'welcome.html';
+            }
+            
+            // Sync data to cloud
+            window.cloudStorage.syncToCloud();
+            
+            // Initialize chatbot
+            initChatbot();
+        });
+        
+        function initChatbot() {
+            const fab = document.getElementById('chatbot-fab');
+            const chatbot = document.getElementById('chatbot');
+            const closeBtn = document.getElementById('chatbot-close');
+            const sendBtn = document.getElementById('chatbot-send');
+            const input = document.getElementById('chatbot-input');
+            const messages = document.getElementById('chatbot-messages');
+            
+            fab.addEventListener('click', () => {
+                chatbot.classList.add('active');
+                fab.style.display = 'none';
+            });
+            
+            closeBtn.addEventListener('click', () => {
+                chatbot.classList.remove('active');
+                fab.style.display = 'flex';
+            });
+            
+            function sendMessage() {
+                const text = input.value.trim();
+                if (!text) return;
+                
+                addMessage(text, 'user');
+                input.value = '';
+                
+                setTimeout(async () => {
+                    const chatGPT = new SmartLendChatGPT();
+                    const response = await chatGPT.processMessage(text);
+                    addMessage(response, 'bot');
+                }, 1000);
+            }
+            
+            sendBtn.addEventListener('click', sendMessage);
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') sendMessage();
+            });
+            
+            document.querySelectorAll('.quick-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const action = e.target.dataset.action;
+                    handleQuickAction(action);
+                });
+            });
+            
+            function addMessage(text, type) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${type}-message`;
+                messageDiv.innerHTML = `
+                    <span class="message-icon">${type === 'bot' ? '🤖' : '👤'}</span>
+                    <div class="message-content">
+                        <p>${text}</p>
+                    </div>
+                `;
+                messages.appendChild(messageDiv);
+                messages.scrollTop = messages.scrollHeight;
+            }
+            
+            function getAIResponse(text) {
+                const lowerText = text.toLowerCase();
+                
+                // Greeting responses
+                if (lowerText.match(/\b(hi|hello|hey|good morning|good afternoon|good evening)\b/)) {
+                    return "Hello! I'm SmartLend AI, your intelligent financial assistant. I can help you with loan eligibility, scheme recommendations, fraud detection, and answer any questions about financial services. What would you like to know?";
+                }
+                
+                // Eligibility questions
+                if (lowerText.match(/\b(eligib|qualify|check|apply|can i get)\b/) && lowerText.match(/\b(loan|scheme)\b/)) {
+                    return "I can help you check your loan eligibility! Our AI analyzes your profile including age, income, occupation, and location to determine eligibility for 30+ government schemes. The process takes just 2 minutes and provides instant results with personalized recommendations. Would you like to start the eligibility check?";
+                }
+                
+                // Scheme information
+                if (lowerText.match(/\b(scheme|program|benefit|assistance)\b/)) {
+                    return "We offer comprehensive information on 30+ Tamil Nadu government schemes including:\n\n• Education Loans (Kalvi Thittam) - Up to ₹10,00,000\n• Business Loans (Mudhalvar Kalaignar) - Up to ₹50,00,000\n• Housing Schemes (Periyar Ninaivu) - Up to ₹25,00,000\n• Women Empowerment (Mahalir Thittam)\n• Startup Funding - Up to ₹35,00,000\n\nWhich type of scheme interests you most?";
+                }
+                
+                // Fraud detection
+                if (lowerText.match(/\b(fraud|scam|fake|suspicious|cheat|illegal)\b/)) {
+                    return "Our advanced AI fraud detection system can analyze loan offers and identify potential scams. Common red flags include:\n\n⚠️ Guaranteed approval without credit checks\n⚠️ Upfront fees or advance payments\n⚠️ Pressure tactics or limited-time offers\n⚠️ Unprofessional communication\n⚠️ Too-good-to-be-true interest rates\n\nWould you like me to analyze a specific loan offer for potential fraud?";
+                }
+                
+                // Interest rates
+                if (lowerText.match(/\b(interest|rate|percentage|cost)\b/)) {
+                    return "Government scheme interest rates vary by program:\n\n📊 Education Loans: 4.0% per annum\n📊 Agriculture Loans: 3.0% per annum\n📊 Business Loans: 6.5% per annum\n📊 Housing Loans: 7.0% per annum\n📊 Women SHG: 3.0% per annum\n\nThese are subsidized rates much lower than commercial banks. Which loan type are you interested in?";
+                }
+                
+                // Documents required
+                if (lowerText.match(/\b(document|paper|certificate|proof|require)\b/)) {
+                    return "Common documents required for loan applications:\n\n📄 Identity Proof: Aadhaar Card, Voter ID\n📄 Address Proof: Utility bills, Ration card\n📄 Income Proof: Salary slips, ITR, Bank statements\n📄 Age Proof: Birth certificate, School certificate\n📄 Caste Certificate (if applicable)\n📄 Bank Account details\n\nSpecific requirements vary by scheme. Which scheme are you applying for?";
+                }
+                
+                // Processing time
+                if (lowerText.match(/\b(time|duration|process|how long|when)\b/)) {
+                    return "Processing times for government schemes:\n\n⏱️ Eligibility Check: Instant (AI-powered)\n⏱️ Application Submission: 1-2 days\n⏱️ Document Verification: 7-15 days\n⏱️ Approval Process: 15-30 days\n⏱️ Fund Disbursement: 3-7 days after approval\n\nOur AI system can pre-verify your eligibility instantly to save time!";
+                }
+                
+                // Age related questions
+                if (lowerText.match(/\b(age|old|young|year)\b/)) {
+                    return "Age requirements vary by scheme:\n\n👶 Education Loans: 18-35 years\n👨‍💼 Business Loans: 21-65 years\n🏠 Housing Schemes: 21-60 years\n👩‍🌾 Agriculture Loans: 18-70 years\n👵 Senior Citizen Pension: 60+ years\n\nWhat's your age group? I can suggest suitable schemes for you.";
+                }
+                
+                // Income related
+                if (lowerText.match(/\b(income|salary|earn|money|amount)\b/)) {
+                    return "Income criteria for popular schemes:\n\n💰 Education Loans: Below ₹8,00,000 annually\n💰 Business Loans: Minimum ₹2,00,000 annually\n💰 Housing Schemes: Minimum ₹3,00,000 annually\n💰 Agriculture Loans: Below ₹5,00,000 annually\n💰 Pension Schemes: Below ₹2,00,000 annually\n\nWhat's your approximate annual income? I can check your eligibility.";
+                }
+                
+                // Thank you responses
+                if (lowerText.match(/\b(thank|thanks|appreciate)\b/)) {
+                    return "You're welcome! I'm here to help you navigate government schemes and make informed financial decisions. Feel free to ask me anything about loans, eligibility, fraud detection, or financial assistance programs. Is there anything else you'd like to know?";
+                }
+                
+                // Goodbye responses
+                if (lowerText.match(/\b(bye|goodbye|see you|exit|quit)\b/)) {
+                    return "Thank you for using SmartLend AI! Remember, we're here 24/7 to help you with loan eligibility, scheme information, and fraud protection. Have a great day and make smart financial decisions! 🤖💼";
+                }
+                
+                // Default intelligent response
+                return `I understand you're asking about "${text}". As your SmartLend AI assistant, I can help you with:\n\n🔍 Loan eligibility checking\n📋 Government scheme information\n🛡️ Fraud detection and prevention\n💡 Financial guidance and advice\n\nCould you please be more specific about what you'd like to know? For example, you could ask:\n• "What loans am I eligible for?"\n• "Tell me about education schemes"\n• "How to detect loan fraud?"\n• "What documents do I need?"`;
+            }
+            
+            function handleQuickAction(action) {
+                const actions = {
+                    'eligibility': () => window.location.href = 'eligibility.html',
+                    'schemes': () => window.location.href = 'schemes.html',
+                    'fraud': () => window.location.href = 'fraud-detection.html'
+                };
+                if (actions[action]) actions[action]();
+            }
+        }
+    </script>
+</body>
+</html>

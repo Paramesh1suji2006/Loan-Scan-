@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - SmartLend AI</title>
+    <link rel="stylesheet" href="fintech-styles.css">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo"><a href="index.html">🤖 SmartLend AI</a></h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="eligibility.html">Check Eligibility</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="results-container">
+        <div class="results-card">
+            <h2>📈 Your Eligibility Analysis</h2>
+            
+            <div id="eligibility-status" class="status-section">
+                <!-- Results will be populated by JavaScript -->
+            </div>
+            
+            <div id="fraud-detection" class="fraud-section">
+                <h3>Fraud Detection Analysis</h3>
+                <div id="fraud-status"></div>
+            </div>
+            
+            <div id="alternative-schemes" class="alternatives-section">
+                <h3>Alternative Schemes</h3>
+                <div id="alternatives-list"></div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="download-report" class="btn primary">Download Report</button>
+                <a href="eligibility.html" class="btn secondary">Check Another Scheme</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="particles.js"></script>
+    <script src="ai-engine.js"></script>
+    <script src="genai-report.js"></script>
+    <script src="realtime-api.js"></script>
+    <script src="results.js"></script>
+</body>
+</html>

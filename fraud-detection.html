@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection - SmartLend AI</title>
+    <link rel="stylesheet" href="fintech-styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo"><a href="index.html">🤖 SmartLend AI</a></h1>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="eligibility.html">Check Eligibility</a></li>
+                <li><a href="fraud-detection.html" class="active">Fraud Detection</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="form-container">
+        <div style="text-align: center; margin-bottom: 2rem;">
+            <h1 style="color: var(--primary-blue); margin-bottom: 0.5rem;">🛡️ Real-Time Fraud Detection</h1>
+            <p style="color: var(--text-light);">Upload loan documents or enter details for instant fraud analysis using our real-time database</p>
+        </div>
+        
+        <form id="fraud-detection-form" class="eligibility-form">
+            <div class="form-section">
+                <h3>Document Upload</h3>
+                <div class="form-group">
+                    <label for="document-upload">Upload Loan Document/Offer</label>
+                    <input type="file" id="document-upload" name="document" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                    <small>Supported formats: PDF, Images, Word documents</small>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3>Loan Offer Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="lender-name">Lender Name</label>
+                        <input type="text" id="lender-name" name="lender-name" placeholder="Enter lender/company name">
+                    </div>
+                    <div class="form-group">
+                        <label for="loan-amount">Loan Amount (₹)</label>
+                        <input type="number" id="loan-amount" name="loan-amount" min="1000">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="interest-rate">Interest Rate (%)</label>
+                        <input type="number" id="interest-rate" name="interest-rate" step="0.1" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="processing-fee">Processing Fee (₹)</label>
+                        <input type="number" id="processing-fee" name="processing-fee" min="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-method">How did they contact you?</label>
+                    <select id="contact-method" name="contact-method">
+                        <option value="">Select contact method</option>
+                        <option value="phone">Phone Call</option>
+                        <option value="sms">SMS</option>
+                        <option value="email">Email</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="website">Website</option>
+                        <option value="agent">Agent Visit</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn primary full-width">🔍 Analyze for Fraud</button>
+        </form>
+
+        <div id="fraud-results" class="results-card" style="display: none; margin-top: 2rem;">
+            <h2>🛡️ Fraud Analysis Results</h2>
+            <div id="fraud-status"></div>
+            <div id="database-check"></div>
+            <div id="recommendations"></div>
+        </div>
+    </main>
+
+    <script src="particles.js"></script>
+    <script src="ai-engine.js"></script>
+    <script src="realtime-fraud-db.js"></script>
+    <script>
+        document.getElementById('fraud-detection-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Show loading
+            document.getElementById('fraud-results').style.display = 'block';
+            document.getElementById('fraud-status').innerHTML = '<p>🔄 Analyzing with real-time database...</p>';
+            
+            try {
+                // Initialize fraud detection with real-time database
+                const fraudDetector = new RealtimeFraudDB();
+                const result = await fraudDetector.analyzeWithDatabase(data);
+                
+                displayFraudResults(result);
+            } catch (error) {
+                console.error('Fraud detection error:', error);
+                document.getElementById('fraud-status').innerHTML = '<p style="color: red;">❌ Analysis failed. Please try again.</p>';
+            }
+        });
+        
+        function displayFraudResults(result) {
+            const statusDiv = document.getElementById('fraud-status');
+            const dbCheckDiv = document.getElementById('database-check');
+            const recommendationsDiv = document.getElementById('recommendations');
+            
+            // Display fraud status
+            const riskColor = result.riskLevel === 'high' ? 'red' : result.riskLevel === 'medium' ? 'orange' : 'green';
+            statusDiv.innerHTML = `
+                <div style="padding: 1rem; border-left: 4px solid ${riskColor}; background: rgba(${riskColor === 'red' ? '255,0,0' : riskColor === 'orange' ? '255,165,0' : '0,128,0'}, 0.1);">
+                    <h3 style="color: ${riskColor}; margin-bottom: 0.5rem;">${result.riskLevel.toUpperCase()} RISK (${result.riskScore}/100)</h3>
+                    <p><strong>Status:</strong> ${result.status}</p>
+                    <p><strong>Confidence:</strong> ${result.confidence}%</p>
+                </div>
+            `;
+            
+            // Display database check results
+            dbCheckDiv.innerHTML = `
+                <h3>📊 Real-Time Database Check</h3>
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <p><strong>Lender Verification:</strong> ${result.dbCheck.lenderStatus}</p>
+                    <p><strong>Blacklist Check:</strong> ${result.dbCheck.blacklistStatus}</p>
+                    <p><strong>Similar Scams:</strong> ${result.dbCheck.similarScams} reported cases</p>
+                    <p><strong>Last Updated:</strong> ${result.dbCheck.lastUpdated}</p>
+                </div>
+            `;
+            
+            // Display recommendations
+            let recommendationsHtml = '<h3>💡 Recommendations</h3><ul>';
+            result.recommendations.forEach(rec => {
+                recommendationsHtml += `<li>${rec}</li>`;
+            });
+            recommendationsHtml += '</ul>';
+            
+            if (result.riskLevel === 'high') {
+                recommendationsHtml += `
+                    <div style="background: #ffebee; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid red;">
+                        <h4 style="color: red;">⚠️ IMMEDIATE ACTION REQUIRED</h4>
+                        <p>This appears to be a fraudulent offer. Do not proceed with this lender.</p>
+                        <button onclick="reportFraud()" class="btn" style="background: red; color: white; margin-top: 0.5rem;">Report to Authorities</button>
+                    </div>
+                `;
+            }
+            
+            recommendationsDiv.innerHTML = recommendationsHtml;
+        }
+        
+        function reportFraud() {
+            alert('Fraud report submitted to authorities. Case ID: FR' + Date.now());
+        }
+    </script>
+</body>
+</html>

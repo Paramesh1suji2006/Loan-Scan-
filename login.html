@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SmartLend AI</title>
+    <link rel="stylesheet" href="fintech-styles.css">
+    <style>
+        .terms-text {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo"><a href="index.html">🤖 SmartLend AI</a></h1>
+        </div>
+    </nav>
+
+    <main class="auth-container">
+        <div class="auth-form">
+            <h2 id="form-title">🔐 Sign in to SmartLend AI</h2>
+            
+            <form id="auth-form">
+                <!-- Sign Up Fields -->
+                <div class="signup-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" minlength="2" maxlength="50">
+                        <div class="error-message" id="name-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" maxlength="10">
+                        <div class="error-message" id="phone-error"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error-message" id="email-error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password" required>
+                    <div class="error-message" id="password-error"></div>
+                    
+                    <!-- Password Requirements (shown during signup) -->
+                    <div class="password-requirements" id="password-requirements">
+                        <div class="requirement" id="req-length">
+                            <span>• At least 8 characters</span>
+                        </div>
+                        <div class="requirement" id="req-uppercase">
+                            <span>• One uppercase letter</span>
+                        </div>
+                        <div class="requirement" id="req-lowercase">
+                            <span>• One lowercase letter</span>
+                        </div>
+                        <div class="requirement" id="req-number">
+                            <span>• One number</span>
+                        </div>
+                        <div class="requirement" id="req-special">
+                            <span>• One special character (!@#$%^&*)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Confirm Password (signup only) -->
+                <div class="form-group signup-fields" style="display: none;">
+                    <label for="confirm-password">Confirm Password *</label>
+                    <input type="password" id="confirm-password" name="confirm-password">
+                    <div class="error-message" id="confirm-password-error"></div>
+                </div>
+                
+                <!-- Terms and Conditions (signup only) -->
+                <div class="signup-fields" style="display: none;">
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" name="terms">
+                        <label for="terms" class="terms-text">
+                            I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a>. 
+                            I consent to receive communications about government schemes and eligibility updates.
+                        </label>
+                    </div>
+                    <div class="error-message" id="terms-error"></div>
+                </div>
+                
+                <!-- Simple Captcha (signup only) -->
+                <div class="captcha-container signup-fields" style="display: none;">
+                    <p>Security Check: What is <span id="captcha-question"></span>?</p>
+                    <input type="number" id="captcha-answer" name="captcha" placeholder="Enter answer" style="width: 100px; text-align: center;">
+                    <div class="error-message" id="captcha-error"></div>
+                </div>
+                
+                <!-- Remember Me (login only) -->
+                <div class="login-fields">
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember" class="terms-text">Keep me signed in</label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn primary full-width" id="submit-btn">Sign In</button>
+                
+                <!-- Forgot Password (login only) -->
+                <div class="login-fields" style="text-align: center; margin-top: 1rem;">
+                    <a href="#" id="forgot-password" style="color: #3498db; font-size: 0.875rem;">Forgot your password?</a>
+                </div>
+            </form>
+            
+            <p class="auth-switch">
+                <span id="switch-text">New to SmartLend AI?</span>
+                <a href="#" id="switch-link">Create account</a>
+            </p>
+            
+            <!-- Security Notice -->
+            <div style="background: #e8f5e8; padding: 1rem; border-radius: 4px; margin-top: 1rem; font-size: 0.875rem;">
+                <p><strong>🔒 Your Security Matters:</strong></p>
+                <p>• We use 256-bit SSL encryption</p>
+                <p>• Your data is never shared with third parties</p>
+                <p>• Government-grade security standards</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="particles.js"></script>
+    <script src="auth.js"></script>
+</body>
+</html>

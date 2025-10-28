@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear All Accounts - LoanScam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a2e;
+            color: #00ffff;
+            padding: 2rem;
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #00ffff;
+        }
+        button {
+            background: #00ffff;
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin: 1rem;
+        }
+        button:hover {
+            background: #00ff00;
+        }
+        #result {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: rgba(0, 255, 255, 0.1);
+            border-radius: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Clear All Registered Accounts</h1>
+        <p>This will permanently delete all user accounts from the database.</p>
+        <button onclick="clearAccounts()">Clear All Accounts</button>
+        <div id="result"></div>
+    </div>
+
+    <script src="backend-api.js"></script>
+    <script>
+        function clearAccounts() {
+            // Get current registered users count
+            const registeredUsers = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
+            const userCount = registeredUsers.length;
+            
+            // Clear localStorage accounts
+            localStorage.removeItem('registeredUsers');
+            localStorage.removeItem('userLoggedIn');
+            localStorage.removeItem('userEmail');
+            
+            // Also clear backend instance
+            const backend = new LoanScamBackend();
+            backend.clearAllAccounts();
+            
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h3>Operation Complete</h3>
+                <p>All ${userCount} registered accounts have been permanently deleted</p>
+                <p><strong>Accounts Deleted:</strong> ${userCount}</p>
+                <p><strong>Status:</strong> All user data cleared from system</p>
+            `;
+            
+            console.log('All accounts cleared from localStorage and backend');
+        }
+    </script>
+</body>
+</html>
